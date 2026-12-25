@@ -2,8 +2,8 @@
 run "passes" {
   command = plan
   variables {
-    repos     = ["github/github-mcp-server"]
-    min_grade = "F"
+    repos          = ["github/github-mcp-server"]
+    min_grade      = "F"
     allow_critical = true
   }
   assert {

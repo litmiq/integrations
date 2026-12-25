@@ -12,4 +12,4 @@ spec:
   projections:
     # Grades that pass. Remove 'B' for a stricter policy.
     - name: passing
-      jmesPath: "repos[?grade == 'A+' || grade == 'A' || grade == 'B'].full_name"
+      expression: object.repos.filter(r, r.grade in ['A+', 'A', 'B']).map(r, r.full_name)

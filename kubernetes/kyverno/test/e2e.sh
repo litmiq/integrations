@@ -3,7 +3,8 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 kubectl apply -f ../litmiq-grades.yaml
-kubectl wait --for=condition=Ready globalcontextentry/litmiq-grades --timeout=120s
+kubectl wait --for='jsonpath={.status.lastRefreshTime}' globalcontextentry/litmiq-grades --timeout=120s || {
+  kubectl get globalcontextentry litmiq-grades -o yaml; kubectl -n kyverno logs deploy/kyverno-admission-controller --tail=60; exit 1; }
 sed 's/validationActions: \[Audit\]/validationActions: [Deny]/' ../require-litmiq-grade.yaml | kubectl apply -f -
 policy=validatingpolicies.policies.kyverno.io/require-litmiq-grade
 kubectl wait --for='jsonpath={.status.conditionStatus.ready}'=true "$policy" --timeout=120s || { kubectl get "$policy" -o yaml; exit 1; }
