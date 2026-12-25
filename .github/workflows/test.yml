@@ -1,0 +1,45 @@
+name: Test
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.13" }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - run: python -m unittest notify/test_notify.py security/test_upload.py
+      - run: bash ci/test_ci.sh
+      - run: cd python && pip install -q . langchain-core llama-index-core openai-agents crewai && python -m unittest tests.test_guard tests.test_frameworks
+        env: { LITMIQ_FRAMEWORKS: "langchain,llamaindex,crewai,openai_agents" }
+      - run: cd js && npm install --no-save --no-audit --no-fund ai @mastra/core @openai/agents zod && npm test
+        env: { LITMIQ_FRAMEWORKS: "1" }
+      - run: cd n8n/node && npm install --no-audit --no-fund --ignore-scripts && npx n8n-node lint && npx n8n-node build
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: hashicorp/setup-terraform@v3
+      - run: cd terraform && terraform fmt -check -recursive && terraform init && terraform test
+      - run: |
+          curl -fsSLo opa https://github.com/open-policy-agent/opa/releases/download/v1.23.3/opa_linux_amd64_static
+          chmod +x opa && ./opa test kubernetes/opa
+  kyverno:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          kind create cluster --wait 120s
+          helm install kyverno kyverno --repo https://kyverno.github.io/kyverno/ -n kyverno --create-namespace --wait --timeout 6m
+          bash kubernetes/kyverno/test/e2e.sh
+  services:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: bash .github/live-services.sh

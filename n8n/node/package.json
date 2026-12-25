@@ -1,0 +1,44 @@
+{
+  "name": "n8n-nodes-litmiq",
+  "version": "1.0.0",
+  "description": "n8n node that reads the Litmiq security grade of an MCP server or AI agent repository",
+  "license": "MIT",
+  "homepage": "https://litmiq.com/",
+  "keywords": [
+    "n8n-community-node-package",
+    "mcp",
+    "security"
+  ],
+  "author": {
+    "name": "Litmiq",
+    "email": "hello@litmiq.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/litmiq/integrations.git",
+    "directory": "n8n/node"
+  },
+  "scripts": {
+    "build": "n8n-node build",
+    "lint": "n8n-node lint",
+    "dev": "n8n-node dev"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "nodes": [
+      "dist/nodes/Litmiq/Litmiq.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "^1.7.4",
+    "eslint": "^9.0.0",
+    "typescript": "^5.9.0"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}

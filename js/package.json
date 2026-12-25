@@ -1,0 +1,68 @@
+{
+  "name": "litmiq-guard",
+  "version": "1.0.0",
+  "description": "Check the Litmiq security grade of an MCP server before your agent connects to it",
+  "type": "module",
+  "license": "MIT",
+  "author": "Litmiq <hello@litmiq.com>",
+  "homepage": "https://litmiq.com/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/litmiq/integrations.git",
+    "directory": "js"
+  },
+  "keywords": [
+    "mcp",
+    "security",
+    "ai-agents",
+    "ai-sdk",
+    "mastra",
+    "openai-agents"
+  ],
+  "bin": {
+    "litmiq-guard": "cli.js"
+  },
+  "main": "index.js",
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./ai-sdk": "./ai-sdk.js",
+    "./mastra": "./mastra.js",
+    "./openai-agents": "./openai-agents.js"
+  },
+  "files": [
+    "*.js",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "peerDependencies": {
+    "ai": ">=5",
+    "@mastra/core": ">=1",
+    "@openai/agents": ">=0.3",
+    "zod": ">=3.25"
+  },
+  "peerDependenciesMeta": {
+    "ai": {
+      "optional": true
+    },
+    "@mastra/core": {
+      "optional": true
+    },
+    "@openai/agents": {
+      "optional": true
+    },
+    "zod": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

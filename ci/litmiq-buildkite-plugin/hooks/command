@@ -1,0 +1,18 @@
+#!/bin/bash
+# The agent passes the plugin settings as JSON in BUILDKITE_PLUGIN_CONFIGURATION.
+set -euo pipefail
+setting() {
+  python3 -c 'import json,os,sys; v=json.loads(os.environ.get("BUILDKITE_PLUGIN_CONFIGURATION") or "{}").get(sys.argv[1], sys.argv[2]); print(str(v).lower() if isinstance(v, bool) else v)' "$1" "$2"
+}
+LITMIQ_PATH="$(setting path .)"
+LITMIQ_THRESHOLD="$(setting threshold 70)"
+LITMIQ_ALLOW_CRITICAL="$(setting allow-critical false)"
+export LITMIQ_PATH LITMIQ_THRESHOLD LITMIQ_ALLOW_CRITICAL LITMIQ_OUT=litmiq-results
+code=0
+python3 "$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)/run.py" || code=$?
+if command -v buildkite-agent >/dev/null && [ -f litmiq-results/litmiq-report.md ]; then
+  style=success; [ "$code" -eq 0 ] || style=error
+  buildkite-agent annotate --style "$style" --context litmiq < litmiq-results/litmiq-report.md || true
+  buildkite-agent artifact upload "litmiq-results/*" || true
+fi
+exit "$code"

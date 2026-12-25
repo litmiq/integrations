@@ -1,0 +1,23 @@
+# Azure Pipelines steps template.
+parameters:
+  - { name: path, type: string, default: "." }
+  - { name: threshold, type: number, default: 70 }
+  - { name: allowCritical, type: boolean, default: false }
+
+steps:
+  - task: UsePythonVersion@0
+    displayName: Use Python 3
+    inputs: { versionSpec: "3.x" }
+  - script: |
+      python -c "import urllib.request as u; u.urlretrieve('https://raw.githubusercontent.com/litmiq/integrations/v1.0.0/ci/run.py', 'litmiq_run.py')"
+      python litmiq_run.py
+    displayName: Litmiq security scan
+    env:
+      LITMIQ_PATH: ${{ parameters.path }}
+      LITMIQ_THRESHOLD: ${{ parameters.threshold }}
+      LITMIQ_ALLOW_CRITICAL: ${{ lower(parameters.allowCritical) }}
+  # The artifact name CodeAnalysisLogs is what the free "SARIF SAST Scans Tab" extension reads.
+  - task: PublishBuildArtifacts@1
+    displayName: Publish Litmiq results
+    condition: succeededOrFailed()
+    inputs: { PathtoPublish: litmiq-results, ArtifactName: CodeAnalysisLogs }

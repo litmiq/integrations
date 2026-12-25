@@ -1,0 +1,16 @@
+# azure-pipelines.yml. "github" is the name of your GitHub service connection.
+# No service connection? Copy litmiq.yml into your repository and use  - template: litmiq.yml
+resources:
+  repositories:
+    - repository: litmiq
+      type: github
+      name: litmiq/integrations
+      ref: refs/tags/v1.0.0
+      endpoint: github
+
+pool: { vmImage: ubuntu-latest }
+
+steps:
+  - template: ci/azure-devops/litmiq.yml@litmiq
+    parameters:
+      threshold: 80

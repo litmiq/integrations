@@ -1,0 +1,6 @@
+# .buildkite/pipeline.yml
+steps:
+  - label: ":shield: MCP security"
+    plugins:
+      - https://github.com/litmiq/integrations.git/ci/litmiq-buildkite-plugin#v1.0.0:
+          threshold: 80

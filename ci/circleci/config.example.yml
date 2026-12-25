@@ -1,0 +1,11 @@
+# .circleci/config.yml
+# First allow the URL once: Organization Settings, Orbs, Allowed URL Orb prefixes, add
+#   https://raw.githubusercontent.com/litmiq/integrations/   with authentication "none".
+version: 2.1
+orbs:
+  litmiq: https://raw.githubusercontent.com/litmiq/integrations/v1.0.0/ci/circleci/orb.yml
+workflows:
+  security:
+    jobs:
+      - litmiq/scan:
+          threshold: 80

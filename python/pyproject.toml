@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "litmiq-guard"
+version = "1.0.0"
+description = "Check the Litmiq security grade of an MCP server before your agent connects to it"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Litmiq", email = "hello@litmiq.com" }]
+keywords = ["mcp", "security", "ai-agents", "langchain", "crewai", "llamaindex", "openai-agents"]
+dependencies = []
+
+[project.optional-dependencies]
+langchain = ["langchain-core>=0.3"]
+llamaindex = ["llama-index-core>=0.12"]
+crewai = ["crewai>=1.0"]
+openai-agents = ["openai-agents>=0.6"]
+
+[project.scripts]
+litmiq-guard = "litmiq_guard.cli:main"
+
+[project.urls]
+Homepage = "https://litmiq.com/"
+Source = "https://github.com/litmiq/integrations/tree/main/python"
+
+[tool.setuptools]
+packages = ["litmiq_guard"]

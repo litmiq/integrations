@@ -1,0 +1,15 @@
+{
+  "node": "n8n-nodes-litmiq.litmiq",
+  "nodeVersion": "1.0",
+  "codexVersion": "1.0",
+  "categories": [
+    "Development"
+  ],
+  "resources": {
+    "primaryDocumentation": [
+      {
+        "url": "https://github.com/litmiq/integrations/tree/main/n8n"
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+# kubectl apply -n argo -f workflowtemplate.yaml
+# Clones a public Git repository and scans it. The workflow fails below the threshold.
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: litmiq-scan
+spec:
+  entrypoint: scan
+  arguments:
+    parameters:
+      - { name: repo-url }
+      - { name: revision, value: HEAD }
+      - { name: threshold, value: "70" }
+  templates:
+    - name: scan
+      inputs:
+        parameters: [{ name: repo-url }, { name: revision }, { name: threshold }]
+        artifacts:
+          - name: source
+            path: /src
+            git:
+              repo: "{{inputs.parameters.repo-url}}"
+              revision: "{{inputs.parameters.revision}}"
+              depth: 1
+      container:
+        image: python:3.13-slim
+        workingDir: /tmp
+        command: [sh, -c]
+        args:
+          - |
+            python3 -c "import urllib.request as u; u.urlretrieve('https://raw.githubusercontent.com/litmiq/integrations/v1.0.0/ci/run.py', '/tmp/litmiq_run.py')"
+            exec python3 /tmp/litmiq_run.py
+        env:
+          - { name: LITMIQ_PATH, value: /src }
+          - { name: LITMIQ_OUT, value: /tmp/litmiq-results }
+          - { name: LITMIQ_THRESHOLD, value: "{{inputs.parameters.threshold}}" }

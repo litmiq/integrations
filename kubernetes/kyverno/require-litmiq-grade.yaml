@@ -1,0 +1,35 @@
+# Pods labelled litmiq.com/mcp-server=true must name their source repository in the annotation
+# litmiq.com/repo, and that repository must have a passing grade. Start with Audit, then change it to Deny.
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: require-litmiq-grade
+  annotations:
+    policies.kyverno.io/title: Require a Litmiq grade for MCP servers
+    policies.kyverno.io/category: MCP Security
+    policies.kyverno.io/subject: Pod
+    policies.kyverno.io/description: >-
+      Blocks MCP server workloads whose declared source repository has no passing grade in the public Litmiq index.
+spec:
+  validationActions: [Audit]
+  evaluation:
+    background:
+      enabled: false
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: [v1]
+        operations: [CREATE, UPDATE]
+        resources: [pods]
+    objectSelector:
+      matchLabels:
+        litmiq.com/mcp-server: "true"
+  variables:
+    - name: repo
+      expression: object.metadata.?annotations[?'litmiq.com/repo'].orValue('')
+    - name: passing
+      expression: globalContext.Get('litmiq-grades', 'passing')
+  validations:
+    - expression: variables.repo != '' && variables.passing.exists(r, r == variables.repo)
+      messageExpression: >-
+        'MCP server source "' + variables.repo + '" has no passing Litmiq grade. Set the annotation litmiq.com/repo to its public GitHub repository as owner/repo, with the same letter case as on GitHub, and review https://litmiq.com/score/' + variables.repo + '/'

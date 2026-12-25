@@ -1,0 +1,11 @@
+name: Litmiq
+description: Static security scan for MCP servers and AI agents. Fails the step below your threshold.
+author: https://github.com/litmiq
+requirements:
+  - python3
+configuration:
+  properties:
+    path: { type: string }
+    threshold: { type: integer, minimum: 0, maximum: 100 }
+    allow-critical: { type: boolean }
+  additionalProperties: false

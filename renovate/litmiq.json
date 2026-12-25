@@ -1,0 +1,34 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": [
+    "Adds the Litmiq grade of the source repository to Renovate pull requests for MCP and AI agent packages."
+  ],
+  "packageRules": [
+    {
+      "description": [
+        "MCP servers, SDKs and agent packages with a public GitHub source"
+      ],
+      "matchPackageNames": [
+        "/mcp/",
+        "/modelcontextprotocol/"
+      ],
+      "matchSourceUrls": [
+        "https://github.com/**"
+      ],
+      "prBodyColumns": [
+        "Package",
+        "Type",
+        "Update",
+        "Change",
+        "Pending",
+        "Litmiq"
+      ],
+      "prBodyDefinitions": {
+        "Litmiq": "[![Litmiq grade](https://litmiq.com/badge/{{{sourceRepo}}}.svg)](https://litmiq.com/score/{{{sourceRepo}}}/)"
+      },
+      "addLabels": [
+        "mcp"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: good
+  labels: { litmiq.com/mcp-server: "true" }
+  annotations: { litmiq.com/repo: modelcontextprotocol/typescript-sdk }
+spec:
+  containers: [{ name: app, image: registry.k8s.io/pause:3.10 }]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: bad
+  labels: { litmiq.com/mcp-server: "true" }
+  annotations: { litmiq.com/repo: litmiq-example/not-in-the-index }
+spec:
+  containers: [{ name: app, image: registry.k8s.io/pause:3.10 }]
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: none
+  labels: { litmiq.com/mcp-server: "true" }
+spec:
+  containers: [{ name: app, image: registry.k8s.io/pause:3.10 }]
+---
+apiVersion: v1
+kind: Pod
+metadata: { name: other }
+spec:
+  containers: [{ name: app, image: registry.k8s.io/pause:3.10 }]

@@ -1,0 +1,15 @@
+# Keeps the public Litmiq index in memory and refreshes it every hour, so admission never waits for a call to litmiq.com.
+apiVersion: kyverno.io/v2beta1
+kind: GlobalContextEntry
+metadata:
+  name: litmiq-grades
+spec:
+  apiCall:
+    method: GET
+    refreshInterval: 1h
+    service:
+      url: https://litmiq.com/api/v1/index.json
+  projections:
+    # Grades that pass. Remove 'B' for a stricter policy.
+    - name: passing
+      jmesPath: "repos[?grade == 'A+' || grade == 'A' || grade == 'B'].full_name"

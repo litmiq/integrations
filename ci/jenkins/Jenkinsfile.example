@@ -1,0 +1,12 @@
+// Manage Jenkins, System, Global Trusted Pipeline Libraries (or a folder library):
+//   Name: litmiq   Default version: v1.0.0   Retrieval: Modern SCM, Git, https://github.com/litmiq/integrations.git
+//   Library Path: ci/jenkins/
+@Library('litmiq@v1.0.0') _
+pipeline {
+    agent any
+    stages {
+        stage('MCP security') {
+            steps { litmiqScan threshold: 80 }
+        }
+    }
+}

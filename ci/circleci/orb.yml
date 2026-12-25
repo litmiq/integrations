@@ -1,0 +1,58 @@
+version: 2.1
+description: >
+  Static security scan for MCP servers and AI agents. Grades the checked out code from A+ to F and fails the job below your threshold.
+  Runs inside your job. No account or token needed.
+display:
+  home_url: https://litmiq.com/
+  source_url: https://github.com/litmiq/integrations
+
+commands:
+  scan:
+    description: Scan the checked out code. Needs Python 3.8 or later in the executor.
+    parameters:
+      path: { type: string, default: ".", description: Directory to scan }
+      threshold: { type: integer, default: 70, description: Minimum passing score from 0 to 100 }
+      allow-critical: { type: boolean, default: false, description: Do not fail on critical findings alone }
+    steps:
+      - run:
+          name: Litmiq security scan
+          environment:
+            LITMIQ_PATH: << parameters.path >>
+            LITMIQ_THRESHOLD: << parameters.threshold >>
+            LITMIQ_ALLOW_CRITICAL: << parameters.allow-critical >>
+          command: |
+            python3 -c "import urllib.request as u; u.urlretrieve('https://raw.githubusercontent.com/litmiq/integrations/v1.0.0/ci/run.py', '/tmp/litmiq_run.py')"
+            python3 /tmp/litmiq_run.py
+      - store_artifacts:
+          path: litmiq-results
+          destination: litmiq
+
+jobs:
+  scan:
+    description: Check out the code and scan it.
+    docker:
+      - image: cimg/python:3.13
+    resource_class: small
+    parameters:
+      path: { type: string, default: "." }
+      threshold: { type: integer, default: 70 }
+      allow-critical: { type: boolean, default: false }
+    steps:
+      - checkout
+      - scan:
+          path: << parameters.path >>
+          threshold: << parameters.threshold >>
+          allow-critical: << parameters.allow-critical >>
+
+examples:
+  gate:
+    description: Fail the workflow when the score is below 80.
+    usage:
+      version: 2.1
+      orbs:
+        litmiq: https://raw.githubusercontent.com/litmiq/integrations/v1.0.0/ci/circleci/orb.yml
+      workflows:
+        security:
+          jobs:
+            - litmiq/scan:
+                threshold: 80

@@ -1,0 +1,24 @@
+# kubectl apply -f task.yaml   Then use it after git-clone in a Pipeline, sharing the same workspace.
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: litmiq-scan
+spec:
+  description: Static security scan for MCP servers and AI agents. Fails below the threshold.
+  params:
+    - { name: threshold, type: string, default: "70" }
+    - { name: path, type: string, default: "." }
+  workspaces:
+    - name: source
+  steps:
+    - name: scan
+      image: python:3.13-slim
+      workingDir: $(workspaces.source.path)
+      env:
+        - { name: LITMIQ_THRESHOLD, value: $(params.threshold) }
+        - { name: LITMIQ_PATH, value: $(params.path) }
+      script: |
+        #!/bin/sh
+        set -e
+        python3 -c "import urllib.request as u; u.urlretrieve('https://raw.githubusercontent.com/litmiq/integrations/v1.0.0/ci/run.py', '/tmp/litmiq_run.py')"
+        exec python3 /tmp/litmiq_run.py

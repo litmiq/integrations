@@ -1,0 +1,12 @@
+# Drone CI
+kind: pipeline
+type: docker
+name: security
+steps:
+  - name: litmiq
+    image: python:3.13-slim
+    environment:
+      LITMIQ_THRESHOLD: "70"
+    commands:
+      - python3 -c "import urllib.request as u; u.urlretrieve('https://raw.githubusercontent.com/litmiq/integrations/v1.0.0/ci/run.py', '/tmp/litmiq_run.py')"
+      - python3 /tmp/litmiq_run.py
