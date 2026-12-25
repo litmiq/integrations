@@ -62,6 +62,10 @@ A tool only informs the model. To enforce a minimum, call `require_grade` in you
 litmiq-guard --repo modelcontextprotocol/servers --min-grade B -- npx -y @modelcontextprotocol/server-everything
 ```
 
+```text
+litmiq-guard: allowed. modelcontextprotocol/servers has grade B (83/100). https://litmiq.com/score/modelcontextprotocol/servers/
+```
+
 Exit codes: 2 the policy is not met, 3 no grade could be read, 64 wrong options.
 
 Litmiq grades are static review signals from public source code. They describe the default branch of a repository, not a specific package version, and they are not proof that a server is safe or exploitable. Product names and logos belong to their owners. Litmiq is independent, and these integrations are not endorsed by or made in partnership with any of the products named here.

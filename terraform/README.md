@@ -15,11 +15,27 @@ resource "terraform_data" "deploy_mcp_server" {
 }
 ```
 
+With min_grade set to A+, the same module stops the plan (shortened, Terraform also prints the API answer):
+
 ```text
 Error: Resource postcondition failed
-acme/mcp has Litmiq grade D, below the required B. See https://litmiq.com/score/acme/mcp/
+
+github/github-mcp-server has Litmiq grade A, below the required A+. See
+https://litmiq.com/score/github/github-mcp-server/
 ```
 
-Output `grades` holds the grade, score and scorecard address of each repository. A repository outside the index is scanned live, so the first plan can take a few seconds longer.
+When all repositories pass, the output `grades` holds the grade, score and scorecard address of each one:
+
+```text
++ grades = {
+    + "github/github-mcp-server" = {
+        + grade         = "A"
+        + score         = 90
+        + scorecard_url = "https://litmiq.com/score/github/github-mcp-server/"
+      }
+  }
+```
+
+A repository outside the index is scanned live, so the first plan can take a few seconds longer.
 
 Product names and logos belong to their owners. Litmiq is independent, and these integrations are not endorsed by or made in partnership with any of the products named here.

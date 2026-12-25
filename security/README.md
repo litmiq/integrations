@@ -11,7 +11,7 @@ python3 litmiq_upload.py dependency-track --bom bom.json --name my-agent      # 
 ```
 
 ```text
-Dependency-Track accepted the SBOM for github/github-mcp-server main. Token: 6a6f...
+Dependency-Track accepted the SBOM for github/github-mcp-server main. Token: f7e3d3ad-...
 ```
 
 The Litmiq SBOM lists direct dependencies declared in the manifests that were checked. It does not include transitive dependencies.

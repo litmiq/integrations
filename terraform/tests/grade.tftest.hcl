@@ -1,4 +1,4 @@
-# terraform test (or tofu test). Reads two public grades from litmiq.com.
+# terraform test (or tofu test). Reads public grades from litmiq.com.
 run "passes" {
   command = plan
   variables {
@@ -12,10 +12,11 @@ run "passes" {
   }
 }
 
-run "blocks_unknown_repository" {
+run "blocks_low_grade" {
   command = plan
   variables {
-    repos = ["litmiq/this-repository-does-not-exist"]
+    repos     = ["github/github-mcp-server", "modelcontextprotocol/servers"]
+    min_grade = "A+"
   }
   expect_failures = [data.http.grade]
 }

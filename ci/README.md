@@ -17,9 +17,12 @@ Settings: `LITMIQ_PATH`, `LITMIQ_THRESHOLD`, `LITMIQ_ALLOW_CRITICAL` and `LITMIQ
 Example output:
 
 ```text
-**Score:** 84/100 **Grade:** B **Threshold:** 70
-**Result:** PASS
-| high | EXEC-004 | server.py:2 | subprocess called with shell=True |
+Litmiq score 84/100  grade B  critical=0 high=1 medium=1 low=2  files=1
+  [high    ] EXEC-004 server.py:2  subprocess called with shell=True
+  [medium  ] EXEC-005 server.py:1  Imports subprocess (command execution surface)
+  [low     ] GOV-001  repository  No SECURITY.md vulnerability disclosure policy
+  [low     ] GOV-002  repository  No license detected
+PASS
 ```
 
 The runner and the Buildkite hook are run in our tests. The other files are checked against each vendor's configuration schema where one is published.

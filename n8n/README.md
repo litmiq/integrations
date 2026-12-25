@@ -2,10 +2,17 @@
 
 ## Watch grades every day
 
-Import [watch-mcp-grades.json](watch-mcp-grades.json) in n8n (Workflows, Import from URL). Edit the repository list in the node "Your servers", replace the last node with Slack, email or a ticket, then activate it. It uses built in nodes only. After the first run it passes on a message only when a grade changes:
+Import [watch-mcp-grades.json](watch-mcp-grades.json) in n8n (Workflows, Import from URL). Edit the repository list in the node "Your servers", replace the last node with Slack, email or a ticket, then activate it. It uses built in nodes only. A manual run shows the current grades. An active workflow passes on a message only when a grade changes, and then previous_grade is filled in. One item from a manual run:
 
 ```json
-{ "repo": "acme/mcp", "grade": "C", "previous_grade": "A", "score": 71, "message": "acme/mcp: Litmiq grade C (71/100), was A. ..." }
+{
+  "repo": "modelcontextprotocol/servers",
+  "grade": "B",
+  "score": 83,
+  "previous_grade": null,
+  "scorecard_url": "https://litmiq.com/score/modelcontextprotocol/servers/",
+  "message": "modelcontextprotocol/servers: Litmiq grade B (83/100). 0 critical, 1 high findings. https://litmiq.com/score/modelcontextprotocol/servers/"
+}
 ```
 
 ## Litmiq node
